@@ -76,7 +76,10 @@ em `rubricas.md`. Peça explicitamente um exemplo próprio, diferente dos que ap
 - [ ] Números, endereços e saídas coerentes e conferidos (com código, se possível).
 - [ ] Nenhuma questão da mesma avaliação entrega a resposta de outra.
 - [ ] Contexto realista quando possível (uma rede de escritório, um prédio com automação, um
-      servidor caseiro), sem nomes ou endereços reais de terceiros.
+      servidor caseiro), sem nomes ou endereços reais de terceiros. Se o aluno estiver usando um
+      contexto próprio na prática, use o mesmo contexto nas questões práticas.
+- [ ] Questões com topologia, sequência de mensagens ou cabeçalhos trazem o diagrama (em texto
+      ou visual), rotulado e coerente com os dados do enunciado.
 
 ## Composição padrão de `/questoes`
 

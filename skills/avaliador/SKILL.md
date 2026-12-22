@@ -81,7 +81,7 @@ respostas.
 2. Nota final de 0 a 10 com o cálculo resumido (`rubricas.md`).
 3. Pontos fortes e pontos fracos, uma ou duas linhas cada.
 4. **Recomendação de nível** pela escala do framework da trilha, com a evidência. O nível nunca
-   passa de 2 sem prática registrada.
+   passa de 2 sem construção registrada (fácil e média para o 3, difícil para o 4).
 5. Próxima revisão sugerida (data) e o que revisar.
 6. Registro do progresso: se o tutor estiver disponível, ele grava na planilha. Se não, entregue
    o bloco "Atualizar planilha" do tutor.

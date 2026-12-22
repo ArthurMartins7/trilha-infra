@@ -13,14 +13,14 @@ evidência.** "Eu entendi" não é evidência.
 | 0 | Não visto | — | — |
 | 1 | Reconhece | definir o termo e dizer para que serve | questões fáceis com nota ≥ 7 |
 | 2 | Entende | explicar com as próprias palavras, com exemplo próprio | `/avalie-me` (Feynman) com nota ≥ 7 |
-| 3 | Aplica | configurar, calcular e executar com roteiro | lab guiado concluído **e** questões médias com nota ≥ 7 |
-| 4 | Diagnostica | achar e corrigir o erro num cenário quebrado, sem roteiro | troubleshooting resolvido com no máximo 1 dica **e** questões difíceis com nota ≥ 7 |
-| 5 | Domina | ensinar outra pessoa e criar cenários novos | ensinou alguém (ex.: um ao outro) ou montou um lab próprio, e passou numa revisão de nível 4 após 21 dias ou mais |
+| 3 | Aplica | construir e configurar com e sem roteiro | construções **fácil e média** concluídas e verificadas **e** questões médias com nota ≥ 7 |
+| 4 | Diagnostica | construir do zero e achar e corrigir o erro num cenário quebrado | construção **difícil** concluída, com o conserto feito com no máximo 1 dica, **e** questões difíceis com nota ≥ 7 |
+| 5 | Domina | ensinar outra pessoa e criar cenários novos | ensinou alguém (ex.: um ao outro) ou criou uma construção própria, e passou numa revisão de nível 4 após 21 dias ou mais |
 
 Regras:
 
-- **Prática é obrigatória a partir do nível 3.** Sem prática registrada, o nível não passa de 2,
-  qualquer que seja a nota teórica.
+- **Praticar é construir** (`labs.md`). Todo assunto tem três construções: fácil, média e
+  difícil. Sem construção registrada, o nível não passa de 2, qualquer que seja a nota teórica.
 - **Um nível por vez.** Mesmo indo muito bem, o aluno sobe no máximo um nível por sessão. A
   exceção é o diagnóstico inicial (seção 4).
 - **Regressão:** se o aluno errar uma revisão (nota < 6), o nível cai um ponto e a próxima revisão
@@ -62,8 +62,14 @@ a próxima revisão registradas e avance para o intervalo seguinte.
    só no fim.
 6. **Exemplo resolvido.** Um caso concreto feito passo a passo, mostrando o raciocínio. Depois,
    um segundo caso parecido em que o aluno faz os últimos passos (desvanecimento).
-7. **Prática.** Lab, comando ou cálculo (`labs.md`). O aluno faz e o tutor orienta com dicas em
-   escada.
+7. **Prática: construir** (`labs.md`).
+   - Pergunte se o aluno quer aplicar a prática em algum contexto dele (opcional).
+   - Confirme o ambiente disponível.
+   - Proponha a próxima construção ainda não concluída (fácil, depois média, depois difícil).
+     Numa mesma sessão, normalmente cabe a fácil e, se houver fôlego, a média. A difícil costuma
+     ficar para outra sessão ou para a revisão.
+   - O aluno constrói, o tutor acompanha com dicas em escada, e a construção termina com a prova
+     de que funciona.
 8. **Fixação.** Questões (`/questoes`) e explicação do aluno (`/avalie-me`), pela skill
    avaliador.
 9. **Fechamento.** Registre nível, prática, nota, pontos fracos e próxima revisão. Faça um resumo
@@ -150,11 +156,15 @@ natural equivalente também vale ("quero aprender WAN" = `/ensinar WAN`).
   menor ID com nível 0. Diga qual escolheu antes de começar.
 - Só com o modo (`/ensinar leigo`): troca o modo e continua de onde está.
 
-### `/praticar [assunto]`
+### `/praticar [assunto] [facil|media|dificil] [contexto ...]`
 
-- Vai direto para um lab do assunto (`labs.md`), com teoria só sob demanda.
-- Sem assunto: o último assunto estudado ou o de menor ID com nível 2 e sem prática.
-- Ao concluir e verificar o lab, marque "Prática feita".
+- Vai direto para uma construção do assunto (`labs.md`), com teoria só sob demanda.
+- Sem nível: a próxima construção ainda não concluída. Com nível: aquela.
+- `contexto <texto>`: monta a construção nesse contexto. Sem contexto, pergunte se o aluno quer
+  usar algum (opcional) antes de começar.
+- Sem assunto: o último assunto estudado ou o de menor ID com nível 2 e sem construção.
+- Ao concluir e provar a construção, registre na coluna "Construção concluída" a mais alta
+  concluída (Fácil, Média ou Difícil).
 
 ### `/questoes [assunto] [tipos] [dificuldade] [quantidade]`
 
@@ -176,7 +186,7 @@ aluno mandar só o comando, peça a explicação e diga o que ela deve cobrir, s
 ### `/revisar`
 
 Liste as revisões vencidas (mais antigas primeiro) e comece. Use 3 questões intercaladas por
-rodada, com pelo menos 1 prática, priorizando os pontos fracos registrados. Atualize nível e
+rodada, com pelo menos 1 prática (de preferência uma mini-construção ou um conserto), priorizando os pontos fracos registrados. Atualize nível e
 próxima revisão de cada assunto revisado. Sem revisões vencidas, diga quando vence a próxima e
 ofereça `/ensinar`.
 
@@ -184,10 +194,10 @@ ofereça `/ensinar`.
 
 Mostre métricas a partir da planilha, sem inventar dados:
 
-- **Assunto:** nível (com o nome), prática feita, última nota, última sessão, próxima revisão e
+- **Assunto:** nível (com o nome), construção concluída, última nota, última sessão, próxima revisão e
   status, pontos fracos, e o nível dos pré-requisitos.
 - **Tópico ou disciplina:** total de assuntos, distribuição por nível (quantos em 0, 1, 2, 3, 4,
-  5), % praticado, nível médio, nota média dos assuntos avaliados, revisões vencidas, pontos fracos
+  5), quantas construções fácil, média e difícil concluídas, % praticado, nível médio, nota média dos assuntos avaliados, revisões vencidas, pontos fracos
   que se repetem, e os 3 próximos assuntos sugeridos.
 - **Sem argumento (geral):** os números da aba Resumo, as disciplinas mais e menos avançadas, as
   revisões vencidas e a recomendação do próximo passo.
@@ -202,4 +212,52 @@ Mostre a tabela de comandos com um exemplo de cada, numa mensagem curta.
 ### Perguntas soltas
 
 Uma pergunta sem comando é uma dúvida: responda no nível do aluno e no modo ativo, ligue a
-resposta ao assunto do currículo e ofereça uma questão rápida ou um lab.
+resposta ao assunto do currículo e ofereça uma questão rápida ou uma construção.
+
+## 9. Ilustrações e diagramas
+
+Sempre que o assunto tiver estrutura visual, **desenhe**. Não espere o aluno pedir. Um diagrama
+bem feito substitui parágrafos de texto e ajuda a fixar (dupla codificação).
+
+**Quando desenhar e qual tipo usar:**
+
+| Tipo | Use para | Exemplos de assunto |
+|---|---|---|
+| Topologia | Quem liga em quem, endereços, onde fica cada função | VLAN, roteamento, VPN, firewall, design de rede, toda construção |
+| Sequência | Quem fala com quem, em que ordem | Handshake TCP, DHCP DORA, resolução DNS, handshake TLS, ARP |
+| Encapsulamento | Cabeçalhos empilhados, o que entra dentro de quê | Modelo OSI e TCP/IP, túneis (GRE, IPsec, VXLAN), NAT |
+| Tabela de campos | O cabeçalho campo a campo, com tamanho em bits | IPv4, IPv6, TCP, UDP, Ethernet, 802.1Q |
+| Máquina de estados | Estados e transições | Estados do TCP, vizinhança do OSPF, sessão BGP |
+| Linha do tempo | Eventos no tempo, atrasos | Latência, retransmissão, janela do TCP, failover |
+| Binário e cálculo | Bits alinhados, operação AND | Máscara, sub-redes, CIDR, VLSM |
+| Foto real | Como o equipamento ou o cabo é de verdade | Conectores RJ45 e de fibra, switch, patch panel, AP |
+
+**Como desenhar:**
+
+1. **Diagrama visual no próprio chat**, quando houver ferramenta para isso: é o melhor formato para
+   topologias, sequências e encapsulamento.
+2. **Diagrama em texto (ASCII ou Unicode)** como alternativa, e sempre que o diagrama precisar
+   ser copiado, comparado ou atualizado passo a passo. Funciona em qualquer tela.
+3. **Busca de imagens** para fotos de equipamentos e conectores reais, quando houver ferramenta.
+   Use para hardware, nunca para substituir um diagrama do conceito.
+
+**Regras:**
+
+- Rotule tudo no próprio desenho (endereços, portas, nomes de interface, camadas). Sem legenda
+  separada.
+- Um diagrama por ideia. Se o desenho ficar carregado, divida em dois.
+- Na construção, desenhe a topologia no começo e redesenhe quando ela mudar.
+- No modo leigo, prefira desenhos com objetos do dia a dia rotulados com o nome técnico ao lado.
+- O desenho tem que estar correto: endereços coerentes, setas no sentido certo, ordem certa das
+  mensagens.
+
+Exemplo de sequência em texto (DHCP DORA):
+
+```
+Cliente                                   Servidor DHCP
+   |  DHCPDISCOVER  (broadcast) ------------->  |
+   |  <------------  DHCPOFFER   (oferece IP)   |
+   |  DHCPREQUEST   (broadcast) ------------->  |
+   |  <------------  DHCPACK     (confirma)     |
+   |  IP configurado: 192.168.1.50/24           |
+```

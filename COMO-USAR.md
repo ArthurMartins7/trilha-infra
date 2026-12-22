@@ -54,7 +54,7 @@ inteira ("Switching" ou "06").
 | Comando | Opções | O que faz |
 |---|---|---|
 | `/ensinar [assunto]` | `leigo`, `normal` (padrão), `profundo` | Aula completa. **Sem assunto, continua a trilha** de onde parou |
-| `/praticar [assunto]` | — | Vai direto para o lab |
+| `/praticar [assunto]` | `facil`, `media`, `dificil` · `contexto <texto>` | Vai direto para a construção. Sem nível, a próxima que falta |
 | `/questoes [assunto]` | tipo: `objetivas`, `dissertativas`, `praticas` · dificuldade: `facil`, `media`, `dificil` · quantidade (1 a 20) · `completa` · `uma por vez` | Questões com correção. Sem opção, 5 questões mistas |
 | `/avalie-me [assunto]` | — | Você escreve o que entendeu e o avaliador corrige trecho por trecho |
 | `/revisar` | — | Revisões vencidas, misturando assuntos, com prática |
@@ -70,7 +70,9 @@ inteira ("Switching" ou "06").
 /ensinar WAN                      → aula de WAN no modo normal
 /ensinar WAN leigo                → aula de WAN no modo leigo
 /ensinar profundo                 → troca para o modo profundo e continua
-/praticar VLANs
+/praticar VLANs                   → próxima construção de VLANs que falta
+/praticar VPN media               → construção média de VPN
+/praticar DHCP contexto escritório → construção no contexto que você escolher
 /questoes DHCP                    → 5 questões mistas
 /questoes subnetting praticas dificil 3
 /questoes 04 objetivas            → objetivas da disciplina 04, intercaladas
@@ -104,30 +106,68 @@ precisar, explica de outro jeito.
    quiser mais fundo, é só pedir: a teoria não tem limite.
 5. **A cada bloco, confere se você entendeu.**
 6. Mostra um exemplo resolvido e depois um parecido em que você termina.
-7. **Prática:** comando, captura no Wireshark, lab no Packet Tracer ou no Linux. Ele dá dicas em
-   escada, sem entregar a resposta de primeira.
+7. **Prática: construir.** Ele pergunta se você quer aplicar num contexto seu e propõe a próxima
+   construção (fácil, média ou difícil). Você monta, ele dá dicas em escada sem entregar a
+   resposta, e no fim você prova que funciona.
 8. Fixação com `/questoes` e `/avalie-me`.
 9. Registra na planilha, faz um resumo curto e diz o próximo passo.
 
 Assuntos grandes são divididos em partes. O `/ensinar` sem assunto retoma da parte seguinte.
 Você pode interromper quando quiser ("para aqui", "só quero praticar").
 
-## 7. Níveis de domínio
+## 7. Prática: construir de verdade
+
+**Praticar é construir.** Em todo assunto, vocês montam a coisa de verdade: estudou VPN, sobe uma
+VPN; estudou DHCP, sobe um servidor DHCP; estudou VLAN, segmenta uma rede.
+
+**Três construções por assunto:**
+
+| Nível | Como é |
+|---|---|
+| Fácil | O básico funcionando, com passo a passo |
+| Média | Um objetivo realista com requisitos (segurança, mais de um equipamento), sem roteiro |
+| Difícil | Do zero, só com os requisitos, juntando assuntos anteriores, e depois consertar um defeito escondido |
+
+**Contexto opcional.** Antes de cada prática, o tutor pergunta se vocês querem aplicar num contexto
+de vocês. Exemplo: VPN no contexto de ar e refrigeração vira acesso remoto seguro à rede de
+automação de um prédio. Isso vale para qualquer assunto e qualquer contexto. Para usar direto:
+`/praticar VPN contexto ar-condicionado`.
+
+**Segurança:** a construção é sempre feita em lab primeiro (simuladores, VMs, equipamento de
+vocês). Levar para o equipamento de um cliente ou da empresa só com autorização do responsável e
+com plano para desfazer.
+
+**Ambientes variados.** O tutor usa o ambiente mais próximo do mundo real para cada assunto e varia
+ao longo da trilha: PC, celular e roteador de casa, máquinas virtuais, WSL, Docker, Packet Tracer,
+GNS3/EVE-NG, Containerlab/Kathará, Wireshark, cloud no plano gratuito e, mais pra frente, o
+homelab. Ele pergunta o que vocês têm instalado e ensina a instalar o que faltar.
+
+**Assuntos conceituais** também têm construção, numa escala menor: medir, capturar, mapear a
+própria rede, comparar configurações.
+
+## 8. Ilustrações e diagramas
+
+O tutor desenha sempre que o assunto tiver estrutura visual: topologias, sequência de mensagens
+(handshake TCP, DHCP), cabeçalhos empilhados, campos de cabeçalho, estados de protocolo e cálculos
+em binário. Quando o app oferecer, o diagrama aparece desenhado no chat. Senão, vem em texto, que
+funciona em qualquer tela. Para equipamentos e cabos, ele pode mostrar fotos reais.
+
+## 9. Níveis de domínio
 
 | Nível | Nome | Para chegar nele |
 |---|---|---|
 | 0 | Não visto | — |
 | 1 | Reconhece | acertar as questões fáceis (nota ≥ 7) |
 | 2 | Entende | `/avalie-me` com nota ≥ 7 |
-| 3 | Aplica | **fazer o lab** e acertar questões médias (nota ≥ 7) |
-| 4 | Diagnostica | consertar um cenário quebrado com no máximo 1 dica e acertar questões difíceis |
-| 5 | Domina | ensinar outra pessoa ou criar um lab próprio, e manter o nível numa revisão depois de 21 dias |
+| 3 | Aplica | **construções fácil e média** concluídas e questões médias (nota ≥ 7) |
+| 4 | Diagnostica | **construção difícil** concluída, consertando o defeito com no máximo 1 dica, e questões difíceis (nota ≥ 7) |
+| 5 | Domina | ensinar outra pessoa ou criar uma construção própria, e manter o nível numa revisão depois de 21 dias |
 
-- Sem prática feita, o nível não passa de 2.
+- Sem construção feita, o nível não passa de 2.
 - Sobe no máximo um nível por sessão.
 - Errou a revisão (nota < 6)? O nível cai um e a revisão volta para o dia seguinte.
 
-## 8. Revisões (`/revisar`)
+## 10. Revisões (`/revisar`)
 
 Depois de cada sessão bem-sucedida, o assunto volta para revisão em **1, 3, 7, 21 e 60 dias**,
 depois a cada 120. A revisão mistura assuntos e é prática: cenários novos, não as mesmas
@@ -136,7 +176,7 @@ perguntas.
 A coluna **Status** da planilha marca "Revisar" sozinha quando a data vence. Comece o dia com
 `/revisar`.
 
-## 9. Questões e correção
+## 11. Questões e correção
 
 - **Tipos:** objetivas (A–E e verdadeiro ou falso com justificativa), dissertativas e práticas
   (cálculo, leitura de saída de comando, cenário quebrado, lab real).
@@ -147,24 +187,24 @@ A coluna **Status** da planilha marca "Revisar" sozinha quando a data vence. Com
 - **Discorda da correção? Conteste com argumento.** O avaliador reexamina e admite quando o erro
   é dele, mas não muda a nota só por insistência.
 
-## 10. Progresso (`/progresso`)
+## 12. Progresso (`/progresso`)
 
-- **Assunto:** nível, prática, última nota, próxima revisão, pontos fracos e pré-requisitos.
+- **Assunto:** nível, construção concluída, última nota, próxima revisão, pontos fracos e pré-requisitos.
 - **Tópico ou disciplina:** quantos assuntos em cada nível, % praticado, nível médio, nota média,
   revisões vencidas, pontos fracos que se repetem e os próximos assuntos sugeridos.
 - **Geral:** os números da aba Resumo, o que está mais e menos avançado e o próximo passo.
 
-## 11. A planilha
+## 13. A planilha
 
-- **Aba Progresso:** uma linha por assunto. O tutor preenche nível, prática feita, próxima
-  revisão, última sessão, nota e pontos fracos.
+- **Aba Progresso:** uma linha por assunto. O tutor preenche nível, construção concluída (Fácil,
+  Média ou Difícil, a mais alta), próxima revisão, última sessão, nota e pontos fracos.
 - **Aba Resumo:** totais por disciplina e a legenda dos níveis. Não precisa editar.
 - Pode editar à mão, mas não mexa nas colunas ID, Assunto, Status, Disciplina, Tópico e Projeto
   Servidor.
 - **Se o tutor não conseguir registrar**, ele mostra no fim um bloco "Atualizar planilha" com os
   valores. É só copiar para a linha do assunto.
 
-## 12. Projeto Servidor (mais pra frente)
+## 14. Projeto Servidor (mais pra frente)
 
 Quando as disciplinas 01 a 04 e os assuntos de serviços e acesso remoto estiverem no nível 2 ou
 mais, vocês montam um servidor próprio. O Claude faz a aplicação (telas, backend, regras) e vocês
@@ -172,16 +212,16 @@ fazem a infraestrutura: Linux, IP fixo, SSH, firewall, DNS, publicação, backup
 Depois disso, o progresso sai da planilha e vai para o servidor. Detalhes em
 `skills/tutor-redes/references/projeto-servidor.md`.
 
-## 13. Uma semana típica
+## 15. Uma semana típica
 
 | Quando | O que mandar |
 |---|---|
 | Começo de cada dia | `/revisar` |
 | Assunto novo | `/ensinar` |
-| Fixar | `/praticar` e depois `/avalie-me` |
+| Fixar | `/praticar` (fácil, depois média) e `/avalie-me` |
 | Fim de semana | `/questoes <disciplina> completa` e `/progresso` |
 
-## 14. Estrutura do repositório
+## 16. Estrutura do repositório
 
 ```
 trilha-infra/

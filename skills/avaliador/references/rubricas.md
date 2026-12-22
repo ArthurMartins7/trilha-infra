@@ -90,11 +90,13 @@ Use a escala do framework da trilha. Resumo:
 | Evidência | Nível recomendado |
 |---|---|
 | Acertou as definições (fáceis ≥ 7) | 1 |
-| Feynman ≥ 7 | 2 |
-| Médias ≥ 7 **e** lab guiado concluído | 3 |
-| Difíceis ≥ 7 **e** troubleshooting com no máximo 1 dica | 4 |
-| Ensinou alguém ou criou um lab próprio **e** passou numa revisão de nível 4 após 21 dias ou mais | 5 |
+| `/avalie-me` (Feynman) ≥ 7 | 2 |
+| Médias ≥ 7 **e** construções fácil e média concluídas e provadas | 3 |
+| Difíceis ≥ 7 **e** construção difícil concluída, com o conserto feito com no máximo 1 dica | 4 |
+| Ensinou alguém ou criou uma construção própria **e** passou numa revisão de nível 4 após 21 dias ou mais | 5 |
 
 - Suba no máximo um nível por sessão (exceto no diagnóstico inicial).
 - Revisão com nota < 6: recomende descer um nível.
-- Sem prática registrada, a recomendação para em 2.
+- Sem construção registrada, a recomendação para em 2, qualquer que seja a nota.
+- Consulte a coluna "Construção concluída" da planilha (ou pergunte ao tutor) antes de
+  recomendar nível 3 ou mais.
