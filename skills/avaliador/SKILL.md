@@ -83,8 +83,13 @@ respostas.
 4. **Recomendação de nível** pela escala do framework da trilha, com a evidência. O nível nunca
    passa de 2 sem construção registrada (fácil e média para o 3, difícil para o 4).
 5. Próxima revisão sugerida (data) e o que revisar.
-6. Registro do progresso: se o tutor estiver disponível, ele grava na planilha. Se não, entregue
-   o bloco "Atualizar planilha" do tutor.
+6. **Registro.** Siga o fechamento de sessão do tutor (`tutor-redes`, `references/ambiente.md`
+   §6): Progresso, Sessões, Plano e diário do tópico, na planilha e nas pastas do próprio aluno.
+   No diário, registre a nota, os erros principais e, no `/avalie-me` com nota ≥ 7, a explicação
+   do aluno já com os ajustes, na seção "Resumo nas minhas palavras". Sem acesso, entregue o bloco
+   "Atualizar planilha" do tutor.
+7. **Feedback:** no fim, chame a skill **feedback** (se o Perfil disser "Pedir feedback ao fim da
+   sessão" = Sim).
 
 Depois da correção, ofereça uma destas opções: explicar de novo o que ficou fraco, uma prática
 focada no erro (`/praticar`) ou novas questões do mesmo tipo para confirmar

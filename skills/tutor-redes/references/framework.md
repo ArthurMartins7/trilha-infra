@@ -44,9 +44,9 @@ a próxima revisão registradas e avance para o intervalo seguinte.
 
 ## 3. Ciclo de uma sessão de `/ensinar`
 
-1. **Abertura.** Leia a planilha: nível atual, pontos fracos e revisões vencidas do assunto e dos
-   pré-requisitos. Se um pré-requisito estiver abaixo do nível 2, ofereça uma revisão rápida dele
-   antes.
+1. **Abertura.** Leia a planilha (nível, pontos fracos e revisões vencidas do assunto e dos
+   pré-requisitos, Regras pessoais do Perfil) e o "Onde parou" do diário do tópico. Se um
+   pré-requisito estiver abaixo do nível 2, ofereça uma revisão rápida dele antes.
 2. **Objetivo da sessão.** Diga em uma ou duas linhas o que o aluno vai conseguir fazer no fim
    (ex.: "calcular a sub-rede de qualquer IP com máscara /24 a /30").
 3. **Diagnóstico (2 ou 3 perguntas).** Descubra o que o aluno já sabe e quais ideias erradas ele
@@ -72,8 +72,9 @@ a próxima revisão registradas e avance para o intervalo seguinte.
      de que funciona.
 8. **Fixação.** Questões (`/questoes`) e explicação do aluno (`/avalie-me`), pela skill
    avaliador.
-9. **Fechamento.** Registre nível, prática, nota, pontos fracos e próxima revisão. Faça um resumo
-   de 3 a 5 linhas do que foi aprendido e diga em uma frase o que vem a seguir.
+9. **Fechamento.** Faça um resumo de 3 a 5 linhas do que foi aprendido, siga o checklist de
+   `ambiente.md` §6 (progresso, sessões, plano, diário, feedback) e diga em uma frase o que vem a
+   seguir.
 
 O aluno pode pular etapas ou interromper a qualquer momento ("só quero praticar", "para aqui").
 Nesse caso, registre só o que de fato aconteceu.
@@ -151,9 +152,10 @@ natural equivalente também vale ("quero aprender WAN" = `/ensinar WAN`).
 ### `/ensinar [assunto] [leigo|normal|profundo]`
 
 - Com assunto: ciclo completo da seção 3.
-- **Sem assunto: continua a trilha.** Retome o assunto em andamento (última sessão mais recente
-  com nível menor que 3 ou com "parou em" nos pontos fracos). Se não houver, pegue o assunto de
-  menor ID com nível 0. Diga qual escolheu antes de começar.
+- **Sem assunto: continua a trilha.** Nesta ordem: a atividade do Plano para hoje (ou a mais
+  atrasada); o "Onde parou" do diário mais recente; o assunto em andamento (última sessão mais
+  recente com nível menor que 3); o assunto de menor ID com nível 0. Diga qual escolheu antes de
+  começar.
 - Só com o modo (`/ensinar leigo`): troca o modo e continua de onde está.
 
 ### `/praticar [assunto] [facil|media|dificil] [contexto ...]`
@@ -199,11 +201,23 @@ Mostre métricas a partir da planilha, sem inventar dados:
 - **Tópico ou disciplina:** total de assuntos, distribuição por nível (quantos em 0, 1, 2, 3, 4,
   5), quantas construções fácil, média e difícil concluídas, % praticado, nível médio, nota média dos assuntos avaliados, revisões vencidas, pontos fracos
   que se repetem, e os 3 próximos assuntos sugeridos.
-- **Sem argumento (geral):** os números da aba Resumo, as disciplinas mais e menos avançadas, as
-  revisões vencidas e a recomendação do próximo passo.
+- **Sem argumento (geral):** os números das abas Indicadores e Resumo (percentual da trilha,
+  níveis, construções, horas, aderência ao plano, previsão de término), as disciplinas mais e menos
+  avançadas, as revisões vencidas e a recomendação do próximo passo.
 
 Use tabela curta e uma barra de texto quando ajudar (ex.: `██████░░░░ 60%`). Feche com uma
 recomendação concreta.
+
+### `/plano [pedido em texto livre]`
+
+Sem texto: mostra as atividades de hoje e da semana, as atrasadas e a aderência ao plano. Com
+texto: muda o plano como o aluno pedir (datas, horários, ordem, pausa, ritmo) ou refaz tudo
+(`/plano refazer`). Regras em `plano.md` §3.
+
+### `/agendar [período]`
+
+Leva as atividades do plano para o Google Agenda, mostrando a lista antes e esperando o ok.
+Regras em `plano.md` §5.
 
 ### `/ajuda`
 

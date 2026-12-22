@@ -6,9 +6,10 @@ Guia para estudar com o tutor no Claude. No chat, `/ajuda` mostra a lista de com
 
 | Peça | Para que serve |
 |---|---|
-| Skill `tutor-redes` | Ensina, acompanha a prática, tira dúvidas, controla revisões e progresso |
+| Skill `tutor-redes` | Ensina, acompanha a prática, tira dúvidas, monta o plano, controla revisões, progresso e diários |
 | Skill `avaliador` | Faz questões e provas e corrige respostas e explicações |
-| Planilha "Progresso – Redes" | Guarda nível, nota, pontos fracos e próxima revisão de cada assunto |
+| Skill `feedback` | Pede e aplica feedback no fim das sessões e audita o histórico para melhorar as skills |
+| Seu ambiente (criado no primeiro uso) | Pastas, planilha "Progresso – Redes" e um diário por tópico, na sua conta do Claude |
 
 A trilha segue o roadmap.sh/network-engineer: **19 disciplinas e 197 assuntos**, organizados como
 Disciplina → Tópico → Assunto, cada um com um ID:
@@ -21,29 +22,63 @@ A lista completa está em `skills/tutor-redes/references/curriculo.md`.
 
 ## 2. Instalação (uma vez por conta)
 
-1. Baixe os arquivos `tutor-redes.skill` e `avaliador.skill`.
-2. No Claude, adicione os dois como skills (na área de skills das configurações, ou direto pelo
-   card do arquivo, se a sua conta permitir).
-3. A planilha "Progresso – Redes" está no link do `SKILL.md` do tutor. Para estudar em outra
-   conta, compartilhe a planilha com ela pelo claude.ai, com permissão de edição.
+Cada pessoa usa **a própria conta do Claude** e tem o **próprio ambiente**. Não é preciso clonar
+o repositório para estudar.
+
+1. Baixe os três arquivos da pasta `dist/` do repositório: `tutor-redes.skill`,
+   `avaliador.skill` e `feedback.skill`.
+2. No Claude, adicione os três como skills (na área de skills das configurações).
+3. Mande `/ensinar` numa conversa nova. Na primeira vez, o tutor monta o seu ambiente (seção 3).
 
 Se você mudar algum arquivo de uma skill, gere o pacote de novo (compacte a pasta da skill em
 `.zip`, renomeie para `.skill`) e reinstale.
 
-## 3. Precisa ativar as skills?
+## 3. Primeiro uso
+
+Na primeira vez, o tutor:
+
+1. **Cria o seu ambiente** na sua página de Artifacts:
+   ```
+   Trilha Infra
+   └── Redes
+       ├── Progresso – Redes   (planilha)
+       └── 04 Endereçamento IP            (pastas criadas conforme você estuda)
+           └── 04.02 Sub-redes
+               └── Diário – 04.02 Sub-redes
+   ```
+2. **Faz uma triagem rápida:** dias e horário de estudo, duração das sessões, data de início,
+   objetivo e prazo, o que você já sabe, seu equipamento, contexto para as práticas, modo de
+   explicação e se quer usar o Google Agenda.
+3. **Guia a criação de um Projeto "Trilha Infra" no Claude**, para agrupar as conversas de
+   estudo. É feito por você em um minuto (o Claude não consegue criar projetos sozinho). Depois,
+   comece cada conversa de estudo dentro desse projeto.
+4. **Monta o seu plano de estudos** na ordem certa e, se você quiser, coloca na agenda.
+
+### Onde fica o histórico
+
+- **Planilha:** progresso de cada assunto, plano, registro de sessões, indicadores e feedback.
+- **Diário de cada tópico:** onde você parou, o próximo passo, o que foi visto em cada sessão,
+  dúvidas, erros, notas, as construções feitas (com comandos e configurações) e o resumo do
+  assunto nas suas palavras.
+- **Conversas:** o tutor sugere renomear cada conversa num padrão, como
+  `[Redes] 04.02.02 Subnetting · sessão 2`. O diário anota a data de cada sessão.
+
+Seu histórico fica **só na sua conta**. Nada vai para o repositório.
+
+## 4. Precisa ativar as skills?
 
 Não. **A skill é carregada sozinha** quando a sua mensagem combina com a descrição dela. Começar
 a mensagem com um dos comandos abaixo garante que a skill certa entre em ação.
 
 Outros jeitos de chamar:
 
-- **Menu `/` do app:** em versões do app que oferecem isso, digite `/` e escolha `tutor-redes` ou
-  `avaliador`. Se mandar só o nome da skill, o tutor responde com a lista de comandos.
+- **Menu `/` do app:** em versões do app que oferecem isso, digite `/` e escolha `tutor-redes`,
+  `avaliador` ou `feedback`. Se mandar só o nome da skill, o tutor responde com a lista de comandos.
 - **Comando com barra:** `/ensinar WAN`. Se o app abrir um menu ao digitar `/`, escolha a skill
   ou mande o comando sem a barra (`ensinar WAN`), que funciona igual.
 - **Pelo nome:** "usa o tutor-redes para me ensinar WAN".
 
-## 4. Comandos
+## 5. Comandos
 
 Todos funcionam **com ou sem `/`**, **com ou sem acento** (`/questões` = `/questoes`) e com as
 opções em qualquer ordem.
@@ -58,7 +93,11 @@ inteira ("Switching" ou "06").
 | `/questoes [assunto]` | tipo: `objetivas`, `dissertativas`, `praticas` · dificuldade: `facil`, `media`, `dificil` · quantidade (1 a 20) · `completa` · `uma por vez` | Questões com correção. Sem opção, 5 questões mistas |
 | `/avalie-me [assunto]` | — | Você escreve o que entendeu e o avaliador corrige trecho por trecho |
 | `/revisar` | — | Revisões vencidas, misturando assuntos, com prática |
-| `/progresso [assunto, tópico ou disciplina]` | — | Métricas do que você escolher. Sem nada, visão geral |
+| `/plano` | texto livre | Mostra o que estudar hoje e na semana, ou muda o plano como você pedir |
+| `/agendar` | período | Coloca as sessões e revisões do plano no Google Agenda (mostra a lista antes) |
+| `/progresso [assunto, tópico ou disciplina]` | — | Métricas do que você escolher. Sem nada, visão geral com indicadores |
+| `/feedback [texto]` | — | Dá sua opinião sobre qualquer coisa do ecossistema |
+| `/auditar` | — | Analisa todo o feedback e propõe melhorias concretas nas skills |
 | `/ajuda` | — | Lista os comandos |
 
 **Dúvidas não precisam de comando:** pergunte direto.
@@ -83,9 +122,16 @@ inteira ("Switching" ou "06").
 /progresso                        → visão geral
 /progresso Switching              → métricas da disciplina
 /progresso 01.02.09               → métricas de IP Address
+/plano                            → hoje, a semana e o que está atrasado
+/plano move Subnetting pra quinta 19h
+/plano quero ver VPN antes de roteamento
+/plano essa semana não vou estudar
+/agendar                          → próximas 2 semanas na agenda
+/feedback explicação de STP ficou longa
+/auditar
 ```
 
-## 5. Os modos de explicação
+## 6. Os modos de explicação
 
 | Modo | Como é |
 |---|---|
@@ -97,7 +143,7 @@ O modo vale até você trocar. **Em qualquer modo, o tutor confere se você ente
 explicar com suas palavras ou prever um resultado, corrige o que estiver impreciso e, se
 precisar, explica de outro jeito.
 
-## 6. Como é uma aula (`/ensinar`)
+## 7. Como é uma aula (`/ensinar`)
 
 1. O tutor olha a planilha: seu nível, pontos fracos, revisões vencidas e pré-requisitos.
 2. Diz o objetivo da aula ("no fim você vai conseguir...").
@@ -110,12 +156,13 @@ precisar, explica de outro jeito.
    construção (fácil, média ou difícil). Você monta, ele dá dicas em escada sem entregar a
    resposta, e no fim você prova que funciona.
 8. Fixação com `/questoes` e `/avalie-me`.
-9. Registra na planilha, faz um resumo curto e diz o próximo passo.
+9. Faz um resumo curto, registra tudo (planilha, plano e diário do tópico), pede seu feedback
+   e diz o próximo passo.
 
 Assuntos grandes são divididos em partes. O `/ensinar` sem assunto retoma da parte seguinte.
 Você pode interromper quando quiser ("para aqui", "só quero praticar").
 
-## 7. Prática: construir de verdade
+## 8. Prática: construir de verdade
 
 **Praticar é construir.** Em todo assunto, vocês montam a coisa de verdade: estudou VPN, sobe uma
 VPN; estudou DHCP, sobe um servidor DHCP; estudou VLAN, segmenta uma rede.
@@ -145,14 +192,37 @@ homelab. Ele pergunta o que vocês têm instalado e ensina a instalar o que falt
 **Assuntos conceituais** também têm construção, numa escala menor: medir, capturar, mapear a
 própria rede, comparar configurações.
 
-## 8. Ilustrações e diagramas
+## 9. Ilustrações e diagramas
 
 O tutor desenha sempre que o assunto tiver estrutura visual: topologias, sequência de mensagens
 (handshake TCP, DHCP), cabeçalhos empilhados, campos de cabeçalho, estados de protocolo e cálculos
 em binário. Quando o app oferecer, o diagrama aparece desenhado no chat. Senão, vem em texto, que
 funciona em qualquer tela. Para equipamentos e cabos, ele pode mostrar fotos reais.
 
-## 9. Níveis de domínio
+## 10. Plano de estudos
+
+- Montado na triagem, na ordem pedagógica certa: pré-requisitos antes, assuntos grandes divididos,
+  construção média alguns dias depois da aula e difícil 1 a 2 semanas depois, e cerca de 25% do
+  tempo para revisões.
+- Fica na aba **Plano**, com as próximas 4 semanas detalhadas e a previsão de fim da trilha.
+- **Você muda o que quiser pelo chat:** dia, horário, ordem, ritmo, pausas. Se uma mudança
+  atropelar um pré-requisito, o tutor avisa e sugere uma alternativa, mas faz do seu jeito.
+- **Google Agenda:** com o conector conectado, o `/agendar` cria os eventos (ex.:
+  `[Redes] 04.02.02 Subnetting · Aula`, com o comando a usar na descrição). Ele sempre mostra a
+  lista antes e pede confirmação, e nunca convida ninguém sem você pedir.
+
+## 11. Feedback
+
+- No fim de cada sessão, o tutor pergunta: "de 1 a 5, como foi, e o que melhorar?". Responder é
+  opcional, e dá para desligar ("não precisa perguntar").
+- **O que dá para melhorar na hora, ele melhora na hora.**
+- Preferências viram **Regras pessoais** (aba Perfil), que valem em todas as próximas conversas.
+  Regras que reduziriam a qualidade do ensino (ex.: pular a verificação) são ajustadas para uma
+  versão que resolva o incômodo sem perder qualidade.
+- Problemas nas próprias skills ficam registrados como pendentes, e o `/auditar` transforma esse
+  histórico em mudanças concretas nos arquivos das skills.
+
+## 12. Níveis de domínio
 
 | Nível | Nome | Para chegar nele |
 |---|---|---|
@@ -167,7 +237,7 @@ funciona em qualquer tela. Para equipamentos e cabos, ele pode mostrar fotos rea
 - Sobe no máximo um nível por sessão.
 - Errou a revisão (nota < 6)? O nível cai um e a revisão volta para o dia seguinte.
 
-## 10. Revisões (`/revisar`)
+## 13. Revisões (`/revisar`)
 
 Depois de cada sessão bem-sucedida, o assunto volta para revisão em **1, 3, 7, 21 e 60 dias**,
 depois a cada 120. A revisão mistura assuntos e é prática: cenários novos, não as mesmas
@@ -176,7 +246,7 @@ perguntas.
 A coluna **Status** da planilha marca "Revisar" sozinha quando a data vence. Comece o dia com
 `/revisar`.
 
-## 11. Questões e correção
+## 14. Questões e correção
 
 - **Tipos:** objetivas (A–E e verdadeiro ou falso com justificativa), dissertativas e práticas
   (cálculo, leitura de saída de comando, cenário quebrado, lab real).
@@ -187,24 +257,33 @@ A coluna **Status** da planilha marca "Revisar" sozinha quando a data vence. Com
 - **Discorda da correção? Conteste com argumento.** O avaliador reexamina e admite quando o erro
   é dele, mas não muda a nota só por insistência.
 
-## 12. Progresso (`/progresso`)
+## 15. Progresso (`/progresso`)
 
 - **Assunto:** nível, construção concluída, última nota, próxima revisão, pontos fracos e pré-requisitos.
 - **Tópico ou disciplina:** quantos assuntos em cada nível, % praticado, nível médio, nota média,
   revisões vencidas, pontos fracos que se repetem e os próximos assuntos sugeridos.
-- **Geral:** os números da aba Resumo, o que está mais e menos avançado e o próximo passo.
+- **Geral:** os indicadores (percentual da trilha, níveis, construções, horas estudadas, dias
+  estudados no mês, aderência ao plano, previsão de término, satisfação), o que está mais e menos
+  avançado e o próximo passo.
 
-## 13. A planilha
+## 16. A planilha
 
-- **Aba Progresso:** uma linha por assunto. O tutor preenche nível, construção concluída (Fácil,
-  Média ou Difícil, a mais alta), próxima revisão, última sessão, nota e pontos fracos.
-- **Aba Resumo:** totais por disciplina e a legenda dos níveis. Não precisa editar.
-- Pode editar à mão, mas não mexa nas colunas ID, Assunto, Status, Disciplina, Tópico e Projeto
-  Servidor.
+| Aba | O que tem |
+|---|---|
+| Progresso | Uma linha por assunto: nível, construção concluída, próxima revisão, status, última sessão, nota, pontos fracos |
+| Resumo | Totais por disciplina e a legenda dos níveis |
+| Perfil | Respostas da triagem e as suas Regras pessoais |
+| Plano | O cronograma, uma linha por atividade |
+| Sessões | Uma linha por sessão de estudo |
+| Indicadores | Métricas calculadas automaticamente |
+| Feedback | Histórico de feedback e o que foi feito com ele |
+
+- Pode editar à mão, mas não mexa em colunas de fórmula (Status, Resumo, Indicadores, Situação)
+  nem nas colunas ID, Assunto, Disciplina, Tópico e Projeto Servidor.
 - **Se o tutor não conseguir registrar**, ele mostra no fim um bloco "Atualizar planilha" com os
   valores. É só copiar para a linha do assunto.
 
-## 14. Projeto Servidor (mais pra frente)
+## 17. Projeto Servidor (mais pra frente)
 
 Quando as disciplinas 01 a 04 e os assuntos de serviços e acesso remoto estiverem no nível 2 ou
 mais, vocês montam um servidor próprio. O Claude faz a aplicação (telas, backend, regras) e vocês
@@ -212,34 +291,63 @@ fazem a infraestrutura: Linux, IP fixo, SSH, firewall, DNS, publicação, backup
 Depois disso, o progresso sai da planilha e vai para o servidor. Detalhes em
 `skills/tutor-redes/references/projeto-servidor.md`.
 
-## 15. Uma semana típica
+## 18. Uma semana típica
 
 | Quando | O que mandar |
 |---|---|
-| Começo de cada dia | `/revisar` |
+| Começo de cada dia | `/plano` e `/revisar` |
 | Assunto novo | `/ensinar` |
 | Fixar | `/praticar` (fácil, depois média) e `/avalie-me` |
-| Fim de semana | `/questoes <disciplina> completa` e `/progresso` |
+| Fim de semana | `/questoes <disciplina> completa`, `/progresso` e `/agendar` |
+| De vez em quando | `/auditar` |
 
-## 16. Estrutura do repositório
+## 19. Estrutura do repositório
 
 ```
 trilha-infra/
 ├── COMO-USAR.md
-└── skills/
+├── dist/                        (pacotes prontos para instalar)
+│   ├── tutor-redes.skill
+│   ├── avaliador.skill
+│   └── feedback.skill
+└── skills/                      (código-fonte das skills)
     ├── tutor-redes/
     │   ├── SKILL.md
+    │   ├── assets/
+    │   │   └── progresso-redes-modelo.xlsx
     │   └── references/
+    │       ├── ambiente.md
     │       ├── curriculo.md
-    │       ├── framework.md
     │       ├── equivocos.md
     │       ├── fontes.md
+    │       ├── framework.md
     │       ├── labs.md
+    │       ├── plano.md
     │       └── projeto-servidor.md
-    └── avaliador/
+    ├── avaliador/
+    │   ├── SKILL.md
+    │   └── references/
+    │       ├── tipos-de-questao.md
+    │       ├── rubricas.md
+    │       └── protocolo-de-correcao.md
+    └── feedback/
         ├── SKILL.md
         └── references/
-            ├── tipos-de-questao.md
-            ├── rubricas.md
-            └── protocolo-de-correcao.md
+            └── auditoria.md
 ```
+
+## 20. Usar ou adaptar em outra conta
+
+- **Só estudar:** baixe os `.skill` de `dist/` e instale (seção 2). Não precisa do repositório.
+- **Adaptar as skills para você:**
+  - Se o repositório estiver marcado como *template* no GitHub, use **Use this template**. A cópia
+    nasce independente, sem ligação com o original.
+  - Ou clone e troque o remoto:
+    ```bash
+    git clone https://github.com/ArthurMartins7/trilha-infra.git
+    cd trilha-infra
+    git remote remove origin
+    git remote add origin https://github.com/<seu-usuario>/<seu-repo>.git
+    git push -u origin main
+    ```
+  - Depois de mudar uma skill, gere o `.skill` de novo e reinstale.
