@@ -1,47 +1,71 @@
-# Como usar — Trilha de estudos de Redes
+# Como usar — Trilha Infra (Redes, Linux e Docker)
 
-Guia para estudar com o tutor no Claude. No chat, `/ajuda` mostra a lista de comandos.
+Guia para estudar com o tutor no Claude. No chat, `/ajuda` mostra a lista de comandos e
+`/trilhas` mostra as trilhas e o seu progresso em cada uma.
 
 ## 1. O que tem aqui
 
 | Peça | Para que serve |
 |---|---|
-| Skill `tutor-redes` | Ensina, acompanha a prática, tira dúvidas, monta o plano, controla revisões, progresso e diários |
+| Skill `tutor-infra` | Ensina as três trilhas, acompanha a prática, tira dúvidas, monta o plano, controla revisões, progresso e diários |
 | Skill `avaliador` | Faz questões e provas e corrige respostas e explicações |
 | Skill `feedback` | Pede e aplica feedback no fim das sessões e audita o histórico para melhorar as skills |
-| Seu ambiente (criado no primeiro uso) | Pastas, planilha "Progresso – Redes" e um diário por tópico, na sua conta do Claude |
+| Seu ambiente (criado no primeiro uso de cada trilha) | Pastas, uma planilha "Progresso – <Trilha>" por trilha e um diário por tópico, na sua conta do Claude |
 
-A trilha segue o roadmap.sh/network-engineer: **19 disciplinas e 197 assuntos**, organizados como
-Disciplina → Tópico → Assunto, cada um com um ID:
+**Trilhas**, cada uma seguindo um roadmap do roadmap.sh, organizada como Disciplina → Tópico →
+Assunto, com um ID por assunto:
+
+| Trilha | Roadmap | Tamanho | Currículo |
+|---|---|---|---|
+| Redes | roadmap.sh/network-engineer | 19 disciplinas, 197 assuntos | `skills/tutor-infra/trilhas/redes/curriculo.md` |
+| Linux | roadmap.sh/linux | 14 disciplinas, 102 assuntos | `skills/tutor-infra/trilhas/linux/curriculo.md` |
+| Docker | roadmap.sh/docker | 14 disciplinas, 56 assuntos | `skills/tutor-infra/trilhas/docker/curriculo.md` |
 
 ```
-01 Fundamentos → Terminologia básica → IP Address   (ID 01.02.09)
+Redes · 01 Fundamentos → Terminologia básica → IP Address   (ID 01.02.09)
 ```
 
-A lista completa está em `skills/tutor-redes/references/curriculo.md`.
+**Ordem sugerida entre as trilhas:** Redes e Linux podem andar juntas (uma ajuda a outra). Docker
+vem depois do básico de Linux (disciplinas 01 a 03 e 07). Você pode estudar mais de uma trilha ao
+mesmo tempo: cada uma tem o seu plano, e o tutor não marca duas no mesmo horário.
 
 ## 2. Instalação (uma vez por conta)
 
 Cada pessoa usa **a própria conta do Claude** e tem o **próprio ambiente**. Não é preciso clonar
 o repositório para estudar.
 
-1. Baixe os três arquivos da pasta `dist/` do repositório: `tutor-redes.skill`,
-   `avaliador.skill` e `feedback.skill`.
-2. No Claude, adicione os três como skills (na área de skills das configurações).
-3. Mande `/ensinar` numa conversa nova. Na primeira vez, o tutor monta o seu ambiente (seção 3).
+1. **Ative a execução de código:** em **Configurações → Capacidades**, ligue **Execução de código
+   e criação de arquivos** (no layout novo, **Criar e editar arquivos**). As skills dependem disso.
+2. **Baixe os três arquivos** da pasta `dist/` do repositório: `tutor-infra.zip`,
+   `avaliador.zip` e `feedback.zip`. Não descompacte.
+3. **Envie cada um:**
+   - Se a barra lateral do Claude mostrar **Plugins** (ou em claude.ai/plugins): clique em
+     **Adicionar** → **Enviar plugin** e envie o `.zip`.
+   - Se mostrar **Personalizar**: vá em **Personalizar → Skills**, clique em **+** →
+     **Criar skill** → **Enviar uma skill** e envie o `.zip`.
+4. Confira se as três skills estão **ligadas** na sua lista de skills.
+5. Numa conversa nova, mande `/ensinar redes` (ou `linux`, ou `docker`). Na primeira vez em cada
+   trilha, o tutor monta o seu ambiente (seção 3).
 
-Se você mudar algum arquivo de uma skill, gere o pacote de novo (compacte a pasta da skill em
-`.zip`, renomeie para `.skill`) e reinstale.
+Os nomes dos menus podem mudar com as versões do app. Se algo estiver diferente, procure a área de
+skills ou plugins do Claude.
+
+**Já tinha instalado a skill `tutor-redes`?** Desligue ou remova a `tutor-redes` e instale a
+`tutor-infra`, que a substitui. Sua planilha "Progresso – Redes" continua valendo.
+
+Se você mudar algum arquivo de uma skill, compacte a pasta da skill em `.zip` de novo e reenvie.
 
 ## 3. Primeiro uso
 
 Na primeira vez, o tutor:
 
-1. **Cria o seu ambiente** na sua página de Artifacts:
+1. **Cria o seu ambiente** na sua página de Artifacts (na primeira vez em cada trilha):
    ```
    Trilha Infra
+   ├── Linux                (uma pasta por trilha que você começar)
+   ├── Docker
    └── Redes
-       ├── Progresso – Redes   (planilha)
+       ├── Progresso – Redes   (planilha da trilha)
        └── 04 Endereçamento IP            (pastas criadas conforme você estuda)
            └── 04.02 Sub-redes
                └── Diário – 04.02 Sub-redes
@@ -72,11 +96,11 @@ a mensagem com um dos comandos abaixo garante que a skill certa entre em ação.
 
 Outros jeitos de chamar:
 
-- **Menu `/` do app:** em versões do app que oferecem isso, digite `/` e escolha `tutor-redes`,
+- **Menu `/` do app:** em versões do app que oferecem isso, digite `/` e escolha `tutor-infra`,
   `avaliador` ou `feedback`. Se mandar só o nome da skill, o tutor responde com a lista de comandos.
 - **Comando com barra:** `/ensinar WAN`. Se o app abrir um menu ao digitar `/`, escolha a skill
   ou mande o comando sem a barra (`ensinar WAN`), que funciona igual.
-- **Pelo nome:** "usa o tutor-redes para me ensinar WAN".
+- **Pelo nome:** "usa o tutor-infra para me ensinar WAN".
 
 ## 5. Comandos
 
@@ -85,6 +109,10 @@ opções em qualquer ordem.
 
 `[assunto]` pode ser o nome ("WAN"), o ID ("02.01.05"), um tópico ("04.02") ou uma disciplina
 inteira ("Switching" ou "06").
+
+**A trilha** pode vir em qualquer comando (`/ensinar linux`, `/progresso docker`). Sem ela, o
+tutor usa a trilha do assunto (Dockerfile é Docker, VLAN é Redes, systemd é Linux) ou a trilha
+ativa da conversa. Se o assunto existir em duas trilhas (DHCP, DNS, SSH), ele pergunta qual.
 
 | Comando | Opções | O que faz |
 |---|---|---|
@@ -98,6 +126,7 @@ inteira ("Switching" ou "06").
 | `/progresso [assunto, tópico ou disciplina]` | — | Métricas do que você escolher. Sem nada, visão geral com indicadores |
 | `/feedback [texto]` | — | Dá sua opinião sobre qualquer coisa do ecossistema |
 | `/auditar` | — | Analisa todo o feedback e propõe melhorias concretas nas skills |
+| `/trilhas` | — | Mostra as trilhas, quais você começou e o progresso de cada uma |
 | `/ajuda` | — | Lista os comandos |
 
 **Dúvidas não precisam de comando:** pergunte direto.
@@ -105,7 +134,10 @@ inteira ("Switching" ou "06").
 ### Exemplos
 
 ```
-/ensinar                          → continua a trilha
+/ensinar linux                    → começa (ou continua) a trilha Linux
+/ensinar docker volumes           → aula de volumes na trilha Docker
+/ensinar systemd                  → o tutor entende que é Linux
+/ensinar                          → continua a trilha da conversa
 /ensinar WAN                      → aula de WAN no modo normal
 /ensinar WAN leigo                → aula de WAN no modo leigo
 /ensinar profundo                 → troca para o modo profundo e continua
@@ -122,6 +154,8 @@ inteira ("Switching" ou "06").
 /progresso                        → visão geral
 /progresso Switching              → métricas da disciplina
 /progresso 01.02.09               → métricas de IP Address
+/progresso docker                 → visão geral da trilha Docker
+/trilhas                          → as três trilhas e o progresso de cada uma
 /plano                            → hoje, a semana e o que está atrasado
 /plano move Subnetting pra quinta 19h
 /plano quero ver VPN antes de roteamento
@@ -285,11 +319,12 @@ A coluna **Status** da planilha marca "Revisar" sozinha quando a data vence. Com
 
 ## 17. Projeto Servidor (mais pra frente)
 
-Quando as disciplinas 01 a 04 e os assuntos de serviços e acesso remoto estiverem no nível 2 ou
-mais, vocês montam um servidor próprio. O Claude faz a aplicação (telas, backend, regras) e vocês
-fazem a infraestrutura: Linux, IP fixo, SSH, firewall, DNS, publicação, backup e monitoramento.
+É o projeto que junta as três trilhas. Quando a base de Redes, Linux e Docker estiver no nível 2
+ou mais, vocês montam um servidor próprio. O Claude faz a aplicação (telas, backend, regras) e
+vocês fazem a infraestrutura: Linux, usuários, IP fixo, SSH, firewall, DNS, Docker Compose,
+HTTPS, backup e monitoramento.
 Depois disso, o progresso sai da planilha e vai para o servidor. Detalhes em
-`skills/tutor-redes/references/projeto-servidor.md`.
+`skills/tutor-infra/references/projeto-servidor.md`.
 
 ## 18. Uma semana típica
 
@@ -305,25 +340,30 @@ Depois disso, o progresso sai da planilha e vai para o servidor. Detalhes em
 
 ```
 trilha-infra/
+├── README.md
 ├── COMO-USAR.md
 ├── dist/                        (pacotes prontos para instalar)
-│   ├── tutor-redes.skill
-│   ├── avaliador.skill
-│   └── feedback.skill
+│   ├── tutor-infra.zip
+│   ├── avaliador.zip
+│   └── feedback.zip
 └── skills/                      (código-fonte das skills)
-    ├── tutor-redes/
+    ├── tutor-infra/
     │   ├── SKILL.md
-    │   ├── assets/
-    │   │   └── progresso-redes-modelo.xlsx
-    │   └── references/
-    │       ├── ambiente.md
-    │       ├── curriculo.md
-    │       ├── equivocos.md
-    │       ├── fontes.md
-    │       ├── framework.md
-    │       ├── labs.md
-    │       ├── plano.md
-    │       └── projeto-servidor.md
+    │   ├── assets/              (modelos de planilha por trilha)
+    │   │   ├── progresso-redes-modelo.xlsx
+    │   │   ├── progresso-linux-modelo.xlsx
+    │   │   └── progresso-docker-modelo.xlsx
+    │   ├── references/          (regras que valem para todas as trilhas)
+    │   │   ├── ambiente.md
+    │   │   ├── construcoes.md
+    │   │   ├── fontes.md
+    │   │   ├── framework.md
+    │   │   ├── plano.md
+    │   │   └── projeto-servidor.md
+    │   └── trilhas/             (o que é próprio de cada trilha)
+    │       ├── redes/   curriculo.md · equivocos.md · fontes.md · construcoes.md
+    │       ├── linux/   curriculo.md · equivocos.md · fontes.md · construcoes.md
+    │       └── docker/  curriculo.md · equivocos.md · fontes.md · construcoes.md
     ├── avaliador/
     │   ├── SKILL.md
     │   └── references/
@@ -336,9 +376,13 @@ trilha-infra/
             └── auditoria.md
 ```
 
+**Para criar uma trilha nova** (ex.: Kubernetes): crie `skills/tutor-infra/trilhas/<trilha>/` com
+os quatro arquivos, um modelo de planilha em `assets/` e a linha da trilha na tabela "Trilhas" do
+`SKILL.md`.
+
 ## 20. Usar ou adaptar em outra conta
 
-- **Só estudar:** baixe os `.skill` de `dist/` e instale (seção 2). Não precisa do repositório.
+- **Só estudar:** baixe os `.zip` de `dist/` e instale (seção 2). Não precisa do repositório.
 - **Adaptar as skills para você:**
   - Se o repositório estiver marcado como *template* no GitHub, use **Use this template**. A cópia
     nasce independente, sem ligação com o original.
@@ -350,4 +394,4 @@ trilha-infra/
     git remote add origin https://github.com/<seu-usuario>/<seu-repo>.git
     git push -u origin main
     ```
-  - Depois de mudar uma skill, gere o `.skill` de novo e reinstale.
+  - Depois de mudar uma skill, compacte a pasta dela em `.zip` de novo e reenvie.

@@ -1,20 +1,6 @@
-# Fontes
+# Fontes — Redes
 
-## Regras de citação (obrigatórias)
-
-1. **Cite de forma verificável:** número e seção da RFC ("RFC 791, §3.1"), número do padrão
-   ("IEEE 802.1Q") ou livro e capítulo ("Kurose & Ross, cap. 4").
-2. **Só dê um link se ele foi verificado** por busca ou fetch nesta conversa. Sem verificação,
-   cite pelo nome e número, nunca invente uma URL.
-3. **Na dúvida, não cite.** Prefira dizer que não tem certeza e oferecer uma busca.
-4. **Se as fontes divergirem**, a norma (Camada 1) vale mais que o livro, e o livro vale mais que
-   a documentação de fornecedor. Diga ao aluno que existe divergência.
-5. **Diferencie padrão de implementação.** "A RFC diz X; o Linux e o Cisco IOS fazem Y."
-6. Google Scholar serve para **encontrar** artigos científicos (útil em BGP, SDN e congestionamento
-   no modo profundo). Cite o artigo, não o Scholar.
-7. Proibido usar como fonte de autoridade: blogs sem autoria técnica, fóruns, vídeos sem
-   referência, conteúdo gerado por IA. Esses podem servir de material complementar, desde que
-   avisado.
+Regras de citação em `references/fontes.md`.
 
 ## Camada 1: normas (a verdade do protocolo)
 

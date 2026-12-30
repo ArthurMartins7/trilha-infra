@@ -45,18 +45,25 @@ esconde a resposta numa palavra.
 
 Sempre com dados concretos e uma entrega verificável. Subtipos:
 
-- **Cálculo:** sub-redes, CIDR, conversões, endereço de rede e broadcast, quantidade de hosts.
-- **Interpretação de saída:** mostrar a saída de `ipconfig`, `ip a`, `ping`, `traceroute`, de
-  uma tabela de rotas ou de uma captura do Wireshark, e perguntar o que ela revela.
-- **Cenário quebrado (troubleshooting):** descrever uma topologia, a configuração e o sintoma.
-  O aluno encontra a causa e propõe a correção.
-- **Configuração:** pedir os comandos ou passos para atingir um objetivo, num ambiente definido
-  (Packet Tracer, Linux, Windows).
+- **Cálculo:** sub-redes, CIDR, conversões, endereço de rede e broadcast, quantidade de hosts,
+  permissões em octal, tamanho de camadas de imagem.
+- **Interpretação de saída:** mostrar uma saída real e perguntar o que ela revela. Redes:
+  `ipconfig`, `ip a`, `ping`, `traceroute`, tabela de rotas, captura do Wireshark. Linux:
+  `ls -l`, `ps`, `top`, `df`, `free`, `journalctl`, `systemctl status`, `ss`. Docker:
+  `docker ps`, `docker inspect`, `docker logs`, `docker history`, `docker network inspect`.
+- **Revisão de arquivo:** achar e corrigir os erros num arquivo de configuração ou código de
+  infraestrutura: script de shell, unit do systemd, `fstab`, `sshd_config`, regras de firewall,
+  Dockerfile, `compose.yaml`.
+- **Cenário quebrado (troubleshooting):** descrever o ambiente (topologia, servidor, containers),
+  a configuração e o sintoma. O aluno encontra a causa e propõe a correção.
+- **Configuração:** pedir os comandos ou arquivos para atingir um objetivo, num ambiente definido
+  (Packet Tracer, Linux, Windows, Docker).
 - **Lab real:** tarefa a executar no ambiente do aluno, com o critério de verificação. O aluno
   cola a saída e a correção é feita sobre ela.
 
 Para o tipo prático, a saída mostrada no enunciado tem que ser **coerente e realista**:
-endereços, máscaras, TTLs e portas consistentes entre si. Use faixas de documentação ou privadas
+endereços, máscaras, TTLs, portas, PIDs, permissões, IDs de imagem e tamanhos consistentes entre
+si. Quando houver ferramenta de execução, gere ou confira a saída executando de verdade. Use faixas de documentação ou privadas
 (RFC 5737: 192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24; RFC 1918) e nunca endereços reais de
 terceiros.
 

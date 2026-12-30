@@ -5,6 +5,12 @@ certa e depois ajusta sempre que o aluno pedir.
 
 ## 1. Triagem (primeiro uso, ou quando o aluno pedir `/plano refazer`)
 
+Cada trilha tem o seu Perfil e o seu Plano. Na primeira trilha, faça a triagem completa. Numa
+trilha nova de quem já estuda outra, copie as respostas comuns do Perfil existente e pergunte só:
+quantas sessões por semana vão para esta trilha (e em quais dias e horários), o conhecimento
+prévio nela e se o objetivo muda. **Não marque duas trilhas no mesmo dia e horário:** leia a aba
+Plano das outras trilhas antes de montar.
+
 Faça só perguntas objetivas que mudam o plano. Agrupe em no máximo duas mensagens. Use perguntas
 de múltipla escolha (ferramenta de perguntas, quando houver) para as que têm opções. Não pergunte
 o que o aluno já disse na conversa.
@@ -16,7 +22,7 @@ o que o aluno já disse na conversa.
 | 3 | Em que horário? E quanto tempo por sessão (30, 45, 60, 90 min)? | Horário · Duração por sessão (min) |
 | 4 | Quando quer começar? | Data de início |
 | 5 | Qual o objetivo principal: trabalho atual, mudar de carreira, certificação ou curiosidade? Tem prazo? | Objetivo · Prazo |
-| 6 | O que já sabe de redes: nada, o básico (IP, Wi-Fi, roteador) ou mais que isso? | Conhecimento prévio |
+| 6 | O que já sabe do assunto da trilha: nada, o básico ou mais que isso? (Redes: IP, Wi-Fi, roteador; Linux: já usou o terminal?; Docker: já rodou um container?) | Conhecimento prévio |
 | 7 | Qual o seu computador (sistema e memória RAM)? Pode instalar programas, máquina virtual e Docker? Tem acesso ao roteador de casa? | Sistema e equipamento · Pode instalar VM e Docker · Acesso ao roteador de casa |
 | 8 | Quer usar algum contexto do seu trabalho ou da sua vida nas práticas? (opcional) | Contexto para as práticas |
 | 9 | Prefere explicações no modo leigo, normal ou profundo? | Modo de explicação |
@@ -46,25 +52,21 @@ ocupa sessões conforme o tamanho do assunto:
 Com sessões de 30 minutos ou menos, dobre as sessões dos assuntos M e G. Com sessões de 90
 minutos ou mais, junte atividades seguidas do mesmo assunto.
 
-**Assuntos grandes (G):** 01.01.03, 03.01.01, 03.02.01, 04.01.01, 04.01.02, 04.02.02, 04.02.04,
-04.03.01, 06.02.01, 06.02.02, 07.01.01, 07.02.02, 07.03.01, 07.04.01, 08.01.01, 08.02.01, 08.03.02,
-09.01.01, 10.01.01, 12.01.01, 13.01.01, 13.01.04, 15.01.01, 16.02.02, 16.03.01, 17.01.04, 17.02.03,
-18.01.03.
+O tamanho de cada assunto (**P**, **M** ou **G**) está marcado no `trilhas/<trilha>/curriculo.md`.
 
-**Assuntos pequenos (P):** 01.02.01 a 01.02.08, 01.02.11, 01.02.13 a 01.02.16, 02.01.01, 02.01.04,
-02.01.06, 03.01.06, 03.01.07, 05.01.02, 05.01.05, 08.02.04, 08.04.01 a 08.04.04, 09.03.02,
-09.04.02, 11.03.03, 11.03.04, 14.02.01, 16.01.04, 16.01.06, 18.01.05, 18.01.06, 19.01.01 a 19.01.05.
-
-Todos os outros são **médios (M)**. Assuntos pequenos e muito ligados podem ser agrupados numa
-mesma sessão (ex.: Host, Client e Server).
+Assuntos pequenos e muito ligados podem ser agrupados numa mesma sessão (ex.: Host, Client e
+Server em Redes; Head, Tail e WC em Linux).
 
 ### Regras de ordem
 
-1. **Ordem do currículo**, que respeita os pré-requisitos.
+1. **Ordem do currículo**, que respeita os pré-requisitos. Considere também as outras trilhas:
+   assuntos que se repetem (ex.: DHCP e DNS em Redes e em Linux; permissões em Linux e em Docker)
+   podem ser encurtados quando o aluno já tem nível ≥ 2 no equivalente da outra trilha.
 2. **Prioridades do aluno** (objetivo e contexto) podem adiantar assuntos, desde que os
    pré-requisitos venham antes ou sejam revisados rapidamente no começo.
-3. **Disciplinas 15 (Cloud), 17 (Automação) e 19 (Certificações) ficam para o fim**, salvo pedido
-   ou objetivo que as justifique.
+3. **As notas de ordem do currículo da trilha** valem (ex.: em Redes, Cloud, Automação e
+   Certificações ficam para o fim; em Docker, a trilha Linux é pré-requisito), salvo pedido ou
+   objetivo que justifique outra ordem.
 4. **Espaçamento:** a construção média vem alguns dias depois da aula, e a difícil 1 a 2 semanas
    depois da média, normalmente junto de uma revisão.
 5. **Revisões:** reserve cerca de 25% das sessões da semana para revisões e construções
@@ -146,7 +148,7 @@ atual, termina em junho"). Nunca invente valores: leia a aba.
 - Calendário: o do campo "Calendário usado" no Perfil. Sem valor, use o principal e registre.
 - **Antes de criar qualquer evento, mostre a lista** (data, horário, título) e espere o ok.
 - Evento padrão:
-  - Título: `[Redes] 04.02.02 Subnetting · Aula`
+  - Título: `[<Trilha>] <ID> <Assunto> · <Atividade>` (ex.: `[Redes] 04.02.02 Subnetting · Aula`)
   - Início e fim: data, horário e duração da linha do Plano, no fuso do aluno.
   - Descrição: o comando para usar na sessão (ex.: `/ensinar 04.02.02`), a atividade, o objetivo
     em uma linha e o link da planilha.

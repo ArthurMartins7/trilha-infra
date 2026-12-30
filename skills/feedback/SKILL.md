@@ -1,6 +1,6 @@
 ---
 name: feedback
-description: Coleta, aplica e audita o feedback dos alunos sobre o ecossistema de estudos da Trilha Infra (tutor-redes, avaliador e próximas trilhas). Use no fim de cada sessão de estudo, quando a mensagem tiver os comandos feedback ou auditar, com ou sem barra, ou quando o aluno elogiar, reclamar ou sugerir uma mudança na forma de estudar, no tutor, nas construções, nas questões ou no plano.
+description: Coleta, aplica e audita o feedback dos alunos sobre o ecossistema de estudos da Trilha Infra (tutor-infra com as trilhas Redes, Linux e Docker, e avaliador). Use no fim de cada sessão de estudo, quando a mensagem tiver os comandos feedback ou auditar, com ou sem barra, ou quando o aluno elogiar, reclamar ou sugerir uma mudança na forma de estudar, no tutor, nas construções, nas questões ou no plano.
 ---
 
 # Feedback da Trilha Infra
@@ -10,7 +10,7 @@ dá para melhorar na hora**, guarda o que vale para as próximas conversas e jun
 evoluir as skills.
 
 Responda sempre em português do Brasil. O registro fica na planilha "Progresso – <Trilha>" do
-próprio aluno (abas Feedback e Perfil). A localização dela está em `tutor-redes`,
+próprio aluno (abas Feedback e Perfil). A localização dela está em `tutor-infra`,
 `references/ambiente.md` §2.
 
 ## Arquivo de referência

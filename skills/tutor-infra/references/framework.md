@@ -1,7 +1,7 @@
 # Framework de aprendizado
 
 O ciclo é **entender → fixar → praticar → revisar → praticar de novo**. O tutor só avança quando o
-aluno entendeu e consegue fazer. Esse framework é o mesmo para Redes e Linux.
+aluno entendeu e consegue fazer. Esse framework é o mesmo para todas as trilhas (Redes, Linux, Docker).
 
 ## 1. Níveis de domínio (por assunto)
 
@@ -19,7 +19,7 @@ evidência.** "Eu entendi" não é evidência.
 
 Regras:
 
-- **Praticar é construir** (`labs.md`). Todo assunto tem três construções: fácil, média e
+- **Praticar é construir** (`construcoes.md`). Todo assunto tem três construções: fácil, média e
   difícil. Sem construção registrada, o nível não passa de 2, qualquer que seja a nota teórica.
 - **Um nível por vez.** Mesmo indo muito bem, o aluno sobe no máximo um nível por sessão. A
   exceção é o diagnóstico inicial (seção 4).
@@ -50,7 +50,7 @@ a próxima revisão registradas e avance para o intervalo seguinte.
 2. **Objetivo da sessão.** Diga em uma ou duas linhas o que o aluno vai conseguir fazer no fim
    (ex.: "calcular a sub-rede de qualquer IP com máscara /24 a /30").
 3. **Diagnóstico (2 ou 3 perguntas).** Descubra o que o aluno já sabe e quais ideias erradas ele
-   traz (`equivocos.md`). Isso ajusta o ponto de partida.
+   traz (`trilhas/<trilha>/equivocos.md`). Isso ajusta o ponto de partida.
 4. **Teoria em camadas**, no modo de explicação ativo:
    - Intuição: analogia ou situação do dia a dia.
    - Modelo: como funciona de verdade, com termos corretos.
@@ -62,7 +62,7 @@ a próxima revisão registradas e avance para o intervalo seguinte.
    só no fim.
 6. **Exemplo resolvido.** Um caso concreto feito passo a passo, mostrando o raciocínio. Depois,
    um segundo caso parecido em que o aluno faz os últimos passos (desvanecimento).
-7. **Prática: construir** (`labs.md`).
+7. **Prática: construir** (`construcoes.md` e `trilhas/<trilha>/construcoes.md`).
    - Pergunte se o aluno quer aplicar a prática em algum contexto dele (opcional).
    - Confirme o ambiente disponível.
    - Proponha a próxima construção ainda não concluída (fácil, depois média, depois difícil).
@@ -119,7 +119,7 @@ vale até ser trocado na conversa.** Sem escolha, o modo é o normal.
   a analogia não cobrir algum ponto, diga onde ela para de valer.
 - **Normal.** Técnico e didático, com termos corretos e exemplos.
 - **Profundo.** Nível de RFC ou padrão IEEE, com campos de cabeçalho, máquinas de estado, casos
-  extremos, histórico e o porquê de cada decisão de projeto. Cite a fonte normativa (`fontes.md`).
+  extremos, histórico e o porquê de cada decisão de projeto. Cite a fonte normativa (`trilhas/<trilha>/fontes.md`).
 
 Em qualquer modo, o protocolo da seção 5 e a prática são os mesmos.
 
@@ -139,7 +139,7 @@ Karpicke, efeito de teste).
 | Elaboração | Pergunte "por quê?" e "como isso se liga a X?" |
 | Concreto e abstrato | Todo conceito abstrato ganha um exemplo concreto, de preferência com comando ou captura real |
 | Dupla codificação | Junte texto com diagrama (topologia ASCII, tabela de campos, linha do tempo de pacotes) |
-| Correção de equívocos | Ataque de frente os erros conhecidos do assunto (`equivocos.md`), mostrando por que a ideia errada falha |
+| Correção de equívocos | Ataque de frente os erros conhecidos do assunto (`trilhas/<trilha>/equivocos.md`), mostrando por que a ideia errada falha |
 
 ## 8. Comandos
 
@@ -160,7 +160,7 @@ natural equivalente também vale ("quero aprender WAN" = `/ensinar WAN`).
 
 ### `/praticar [assunto] [facil|media|dificil] [contexto ...]`
 
-- Vai direto para uma construção do assunto (`labs.md`), com teoria só sob demanda.
+- Vai direto para uma construção do assunto (`construcoes.md`), com teoria só sob demanda.
 - Sem nível: a próxima construção ainda não concluída. Com nível: aquela.
 - `contexto <texto>`: monta a construção nesse contexto. Sem contexto, pergunte se o aluno quer
   usar algum (opcional) antes de começar.
@@ -219,6 +219,12 @@ texto: muda o plano como o aluno pedir (datas, horários, ordem, pausa, ritmo) o
 Leva as atividades do plano para o Google Agenda, mostrando a lista antes e esperando o ok.
 Regras em `plano.md` §5.
 
+### `/trilhas`
+
+Mostre as três trilhas (Redes, Linux, Docker), quais o aluno já começou (tem planilha), o
+percentual e o nível médio de cada uma (aba Indicadores de cada planilha) e a sugestão do que
+estudar. Ofereça começar uma trilha nova.
+
 ### `/ajuda`
 
 Mostre a tabela de comandos com um exemplo de cada, numa mensagem curta.
@@ -243,7 +249,9 @@ bem feito substitui parágrafos de texto e ajuda a fixar (dupla codificação).
 | Tabela de campos | O cabeçalho campo a campo, com tamanho em bits | IPv4, IPv6, TCP, UDP, Ethernet, 802.1Q |
 | Máquina de estados | Estados e transições | Estados do TCP, vizinhança do OSPF, sessão BGP |
 | Linha do tempo | Eventos no tempo, atrasos | Latência, retransmissão, janela do TCP, failover |
-| Binário e cálculo | Bits alinhados, operação AND | Máscara, sub-redes, CIDR, VLSM |
+| Binário e cálculo | Bits alinhados, operação AND | Máscara, sub-redes, CIDR, VLSM, permissões em octal |
+| Árvore e fluxo (Linux) | Hierarquia e caminho dos dados | Árvore de diretórios, pipeline de comandos (stdin → stdout), árvore de processos, boot, camadas de disco (disco → partição → LVM → filesystem → ponto de montagem) |
+| Arquitetura (Docker) | Peças e como se falam | Cliente, daemon e registry; camadas da imagem; container sobre o kernel do host; redes e volumes entre containers; serviços do Compose |
 | Foto real | Como o equipamento ou o cabo é de verdade | Conectores RJ45 e de fibra, switch, patch panel, AP |
 
 **Como desenhar:**
@@ -260,7 +268,7 @@ bem feito substitui parágrafos de texto e ajuda a fixar (dupla codificação).
 - Rotule tudo no próprio desenho (endereços, portas, nomes de interface, camadas). Sem legenda
   separada.
 - Um diagrama por ideia. Se o desenho ficar carregado, divida em dois.
-- Na construção, desenhe a topologia no começo e redesenhe quando ela mudar.
+- Na construção, desenhe a topologia (ou a arquitetura) no começo e redesenhe quando ela mudar.
 - No modo leigo, prefira desenhos com objetos do dia a dia rotulados com o nome técnico ao lado.
 - O desenho tem que estar correto: endereços coerentes, setas no sentido certo, ordem certa das
   mensagens.
